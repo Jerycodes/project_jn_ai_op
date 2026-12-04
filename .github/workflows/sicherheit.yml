@@ -1,0 +1,42 @@
+# .github/workflows/sicherheit.yml – Supply Chain: Sicherheitsprüfungen bei jedem Push, bei jedem Pull Request und einmal pro Woche
+# Erstellt am 2026-12-04 mit Unterstützung von Claude (Anthropic); geprüft: Jeremy Nathan.
+# Quellen (abgerufen am 2026-12-04):
+#   GitHub Docs, «Workflow syntax for GitHub Actions», Abschnitt «on.schedule»:
+#     https://docs.github.com/actions/using-workflows/workflow-syntax-for-github-actions
+#   Bandit, Dokumentation «Getting Started» (Version 1.9.4): https://bandit.readthedocs.io/en/1.9.4/start.html
+#   pip-audit, Projektseite auf PyPI: https://pypi.org/project/pip-audit
+
+name: Sicherheit
+
+on:
+  push:            # bei jedem Push auf irgendeinen Zweig
+  pull_request:    # und bei jedem Pull Request
+  # Zeitplan: Neue Schwachstellen werden auch bekannt, wenn niemand pusht.
+  # GitHub führt Zeitpläne nur auf dem Standard-Zweig (main) aus, die Uhrzeit gilt in UTC.
+  schedule:
+    - cron: "30 5 * * 1"    # Minute 30, Stunde 5, jeder Tag des Monats, jeder Monat, Wochentag 1 = jeden Montag um 05:30 UTC
+
+jobs:
+  sicherheit:
+    runs-on: ubuntu-latest    # GitHub stellt einen frischen Linux-Rechner bereit
+
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v6
+
+      - name: Python einrichten
+        uses: actions/setup-python@v6
+        with:
+          python-version-file: ".python-version"    # dieselbe Version wie lokal und auf render
+
+      - name: Pakete installieren
+        run: pip install -r requirements-dev.txt    # enthält auch bandit und pip-audit
+
+      - name: Eigenen Code prüfen (Bandit)
+        run: bandit -r Code    # alle Python-Dateien im Ordner Code
+
+      - name: Pakete für den Betrieb prüfen (pip-audit)
+        run: pip-audit -r requirements.txt    # fastapi, uvicorn, pydantic und alle Pakete, die sie mitbringen
+
+      - name: Pakete für die Entwicklung prüfen (pip-audit)
+        run: pip-audit -r requirements-dev.txt    # zusätzlich pytest, httpx2, bandit und pip-audit
