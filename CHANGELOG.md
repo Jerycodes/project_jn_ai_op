@@ -2,6 +2,12 @@
 
 Versionsnummern nach dem Muster Hauptversion.Nebenversion.Korrektur (Semantic Versioning).
 
+## 1.1.2 – 2026-12-06
+- Aufgabe 3.1 Supply Chain: Bandit 1.9.4 und pip-audit 2.10.1 in requirements-dev.txt
+- GitHub Actions führt Bandit und pip-audit bei jedem Push, bei jedem Pull Request und jeden Montag aus (.github/workflows/sicherheit.yml)
+- Dokumentation: README mit dem Abschnitt «Aufgabe 3.1: Supply Chain» und docs/quellen.md (Q15–Q19) nachgeführt, docs/ enthält nur noch die Quellen
+- Am Programm ändert sich nur die Versionsnummer
+
 ## 1.1.1 – 2026-11-04 (Hotfix)
 - Korrektur im Hinweistext der Oberfläche: «Apple Silicon (M1–M4)» → «Apple Silicon (M1 und neuer)» (seit März 2026 ist der M5 verfügbar)
 

@@ -2,9 +2,11 @@
 
 Alle externen Quellen des Projekts, gebündelt nach Herkunft, mit Link, Abrufdatum und der Stelle,
 an der sie verwendet werden. Die Nummern Q1–Q14 stehen so auch in den Kopfkommentaren der Code- und Testdateien.
-Abschnitt 7 enthält die fertigen Einträge im APA-7-Format für das Literaturverzeichnis des Berichts.
+Die Quellen Q15–Q19 gehören zu Aufgabe 3.1, die Datei `.github/workflows/sicherheit.yml` nennt sie mit ihrem Link.
+Abschnitt 8 enthält die Quellen dieses Repositorys im APA-7-Format.
+Die Quellen zu den Aufgaben 2 (Azure ML), 3.2 (Guardrail) und 4 (Gastvorträge) stehen nur im Bericht, weil diese Teile nicht im Repository liegen.
 
-Stand: 2026-11-04 (Q1–Q8 am 2026-10-07 geprüft, Q9–Q14 am 2026-11-04).
+Stand: 2026-12-05 (Q1–Q8 am 2026-10-07 geprüft, Q9–Q14 am 2026-11-04, Q15–Q19 am 2026-12-04).
 
 ---
 
@@ -19,7 +21,7 @@ Stand: 2026-11-04 (Q1–Q8 am 2026-10-07 geprüft, Q9–Q14 am 2026-11-04).
 | Q7 | Slides «Projektaufgabe DevOps – Cloud» (2_1.pdf), Folien 3–9 | Aufgabe 1.2: Git, `.gitignore`, GitHub, render.com, Startbefehl mit `--host 0.0.0.0 --port $PORT`, Code anpassen und deployen | `.gitignore`, render-Einstellungen; Bericht Kapitel 2 |
 | Q7 | Slides «CI/CD und GIT» (1_02.pdf): Folie 10 (CI = Commits, automatisierte Builds, Unit-Tests), Folie 20 «Branch» (Gitflow), Folie 33 (Branch-Befehle), Folien 37–38 (Ziel «echtes CI/CD-Setup», Vergleich lokal/Cloud) | Branch-Modell, Tests in der Pipeline, Einordnung in Kapitel 2 | `.github/workflows/tests.yml`, README; Bericht Kapitel 2 |
 | Q7 | Slides «03 AI Ops», Folie 3 «Erneute Reflexion» | Lückentabelle der lokalen Umsetzung (automatisierte Tests, Versionierung, Verfügbarkeit, Monitoring) als Prüfliste für Aufgabe 1.2 | Bericht Kapitel 1 und 2 |
-| – | Merkblatt HSW-FHNW «Einsatz von KI-Tools» | Regeln für KI-Einsatz, Hilfsmittelverzeichnis (Anhang 2), Eigenständigkeitserklärung | `docs/hilfsmittel.md`, Bericht |
+| – | Merkblatt HSW-FHNW «Einsatz von KI-Tools» | Regeln für KI-Einsatz, Hilfsmittelverzeichnis (Anhang 2), Eigenständigkeitserklärung | Bericht (Anhang 2) |
 | – | Vorlage für die Projektarbeit (5_Vorlage für die Projektarbeit.docx) | Struktur und Seitenlimits des Berichts | Bericht |
 
 Alle im Moodle-Kurs «AI Operations HS26 | FHNW» (Dozent Roman Brun).
@@ -74,7 +76,17 @@ Pydantic und uvicorn werden in diesem Tutorial mitbehandelt und darum nicht sepa
 | Q14 | Driessen, V. (2010): «A successful Git branching model» | https://nvie.com/posts/a-successful-git-branching-model/ | Ursprung des Gitflow-Modells (main, develop, feature, release, hotfix), das die Folie «Branch» zeigt | README; Bericht Kapitel 2 |
 | – | Starlette Release Notes (Version 1.2.0: «Support httpx2 in the test client») | https://starlette.dev/release-notes/ | Begründung für `httpx2` statt `httpx` in `requirements-dev.txt` | `requirements-dev.txt` |
 
-## 6. Eigene Annahmen (keine Quelle, im Code als solche markiert)
+## 6. Aufgabe 3.1: Supply Chain
+
+| Nr. | Quelle | Link | Verwendet für | Wo |
+|---|---|---|---|---|
+| Q15 | OWASP Gen AI Security Project, «LLM04:2026 Supply Chain» | https://genai.owasp.org/llm2026/llm042026-supply-chain/ | Einordnung: Schwachstellen in der Lieferkette, an erster Stelle verwundbare oder veraltete Bestandteile von Dritten | Bericht Kapitel 3.1 |
+| Q16 | Bandit: README des Repositorys PyCQA/bandit und Dokumentation «Getting Started» (Version 1.9.4) | https://github.com/PyCQA/bandit und https://bandit.readthedocs.io/en/1.9.4/start.html | Zweck von Bandit (verbreitete Sicherheitsprobleme in Python-Code), Aufruf `bandit -r` | `.github/workflows/sicherheit.yml`, `requirements-dev.txt`, README; Bericht Kapitel 3.1 |
+| Q17 | pip-audit: Projektseite auf PyPI (Version 2.10.1) | https://pypi.org/project/pip-audit | Zweck von pip-audit (bekannte Schwachstellen in Paketen), Aufruf mit `-r`, Ende mit Fehler bei einem Fund | `.github/workflows/sicherheit.yml`, `requirements-dev.txt`, README; Bericht Kapitel 3.1 |
+| Q18 | GitHub Docs «Workflow syntax for GitHub Actions», Abschnitt «on.schedule» | https://docs.github.com/actions/using-workflows/workflow-syntax-for-github-actions | Zeitplan: Schreibweise, Uhrzeit in UTC, Ausführung nur im Standard-Zweig | `.github/workflows/sicherheit.yml`, README; Bericht Kapitel 3.1 |
+| Q19 | OSV, Eintrag «CVE-2026-126360» (opentelemetry-api) | https://osv.dev/CVE-2026-126360 | Fund in der lokalen Umgebung: betroffene Versionen, behobene Version, Datum der Veröffentlichung | README; Bericht Kapitel 3.1 |
+
+## 7. Eigene Annahmen (keine Quelle, im Code als solche markiert)
 
 | Wert | Bedeutung | Wo |
 |---|---|---|
@@ -86,9 +98,9 @@ Pydantic und uvicorn werden in diesem Tutorial mitbehandelt und darum nicht sepa
 
 ---
 
-## 7. Literaturverzeichnis nach APA 7 (zum Übernehmen in den Bericht)
+## 8. Einträge nach APA 7 (Quellen dieses Repositorys)
 
-Kurzbelege im Text: (Kawrakow, 2023) · (ggml-org, 2026) · (dr3murr, 2023) · (Schmid et al., 2024) · (Meta, 2024a) · (Qwen Team, 2025c) · (Microsoft, 2024) · (huggyllama, 2023) · (Ramírez, o. D.) · (Driessen, 2010) · (GitHub, o. D.) · (pytest-dev, o. D.) · (Render, o. D.-a) · (Render, o. D.-b)
+Kurzbelege im Text: (Kawrakow, 2023), (ggml-org, 2026), (dr3murr, 2023), (Schmid et al., 2024), (Meta, 2024a), (Qwen Team, 2025c), (Microsoft, 2024), (huggyllama, 2023), (Ramírez, o. D.), (Driessen, 2010), (GitHub, o. D.-a), (GitHub, o. D.-b), (OSV, 2026), (OWASP Foundation, 2026), (PyCQA, o. D.), (pytest-dev, o. D.), (Python Packaging Authority, 2026), (Render, o. D.-a), (Render, o. D.-b)
 
 Brun, R. (2026a). *DevOps – Umsetzung – Beispiel* [Beispielcode]. Modul AI Operations HS26, FHNW Hochschule für Wirtschaft. Moodle.
 
@@ -106,7 +118,9 @@ dr3murr. (2023, 11. Juli). *Adjust VRAM/RAM split on Apple Silicon* [Diskussion 
 
 ggml-org. (2026). *ggml-common.h* [Quellcode, ggml-org/llama.cpp]. GitHub. Abgerufen am 7. Oktober 2026, von https://github.com/ggml-org/llama.cpp/blob/master/ggml/src/ggml-common.h
 
-GitHub. (o. D.). *Building and testing Python* [GitHub Docs]. Abgerufen am 4. November 2026, von https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python
+GitHub. (o. D.-a). *Building and testing Python* [GitHub Docs]. Abgerufen am 4. November 2026, von https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python
+
+GitHub. (o. D.-b). *Workflow syntax for GitHub Actions* [GitHub Docs]. Abgerufen am 4. Dezember 2026, von https://docs.github.com/actions/using-workflows/workflow-syntax-for-github-actions
 
 huggyllama. (2023). *llama-7b* [Modellseite]. Hugging Face. Abgerufen am 7. Oktober 2026, von https://huggingface.co/huggyllama/llama-7b
 
@@ -122,7 +136,15 @@ Meta. (2024d). *Llama-3.3-70B-Instruct* [Modellseite und config.json]. Hugging F
 
 Microsoft. (2024). *phi-4* [Modellseite und config.json]. Hugging Face. Abgerufen am 7. Oktober 2026, von https://huggingface.co/microsoft/phi-4
 
-pytest-dev. (o. D.). *Get Started* [pytest-Dokumentation]. Abgerufen am 4. November 2026, von https://docs.pytest.org/en/stable/getting-started.html
+OSV. (2026, 12. November). *CVE-2026-126360: OpenTelemetry Python: Denial of service through quadratic-time traceparent parsing in opentelemetry-api* [Eintrag der Datenbank Open Source Vulnerabilities]. Abgerufen am 4. Dezember 2026, von https://osv.dev/CVE-2026-126360
+
+OWASP Foundation. (2026). *LLM04:2026 Supply chain* [OWASP Top 10 for LLM Applications]. OWASP Gen AI Security Project. Abgerufen am 4. Dezember 2026, von https://genai.owasp.org/llm2026/llm042026-supply-chain/
+
+PyCQA. (o. D.). *Bandit* [README des Repositorys PyCQA/bandit]. GitHub. Abgerufen am 4. Dezember 2026, von https://github.com/PyCQA/bandit
+
+pytest-dev. (o. D.). *Get started* [pytest-Dokumentation]. Abgerufen am 4. November 2026, von https://docs.pytest.org/en/stable/getting-started.html
+
+Python Packaging Authority. (2026, 10. Juni). *pip-audit* (Version 2.10.1) [Projektseite]. Python Package Index. Abgerufen am 4. Dezember 2026, von https://pypi.org/project/pip-audit
 
 Qwen Team. (2025a). *Qwen3-14B* [Modellseite und config.json]. Hugging Face. Abgerufen am 7. Oktober 2026, von https://huggingface.co/Qwen/Qwen3-14B
 
@@ -130,7 +152,7 @@ Qwen Team. (2025b). *Qwen3-32B* [Modellseite und config.json]. Hugging Face. Abg
 
 Qwen Team. (2025c). *Qwen3-8B* [Modellseite und config.json]. Hugging Face. Abgerufen am 7. Oktober 2026, von https://huggingface.co/Qwen/Qwen3-8B
 
-Ramírez, S. (o. D.). *FastAPI – Tutorial – User Guide*. Abgerufen am 4. November 2026, von https://fastapi.tiangolo.com/tutorial/ (verwendete Seiten: First Steps, Request Body, Static Files, Testing)
+Ramírez, S. (o. D.). *Tutorial – User guide*. FastAPI. Abgerufen am 4. November 2026, von https://fastapi.tiangolo.com/tutorial/ (verwendete Seiten: First Steps, Request Body, Static Files, Testing)
 
 Render. (o. D.-a). *Health checks* [Render Docs]. Abgerufen am 4. November 2026, von https://render.com/docs/health-checks
 
